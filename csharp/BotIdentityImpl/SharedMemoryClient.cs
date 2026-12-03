@@ -24,6 +24,10 @@ internal sealed class SharedMemoryClient : IDisposable
     private const int OffSlotState = 16;
     private const int OffSyntheticSid = 80;
     private const int OffPersonaName = 592;
+    private const int OffCurrentPing = 5720;
+    private const int OffCrosshair = 5976;
+    private const int CrosshairLen = 64;
+    private const int OffScoreboardFlair = 10400;
     private const int OffIncarnation = 13216;
     private const int TotalSize = 1_064_960;
 
@@ -102,6 +106,22 @@ internal sealed class SharedMemoryClient : IDisposable
         if (len < 0) len = NameLen;
         return Encoding.UTF8.GetString(buf, 0, len);
     }
+
+    public int GetPing(int slot) =>
+        Valid(slot) ? _view!.ReadInt32(OffCurrentPing + slot * 4) : 0;
+
+    public string GetCrosshairCode(int slot)
+    {
+        if (!Valid(slot)) return string.Empty;
+        var buf = new byte[CrosshairLen];
+        _view!.ReadArray(OffCrosshair + slot * CrosshairLen, buf, 0, CrosshairLen);
+        int len = System.Array.IndexOf(buf, (byte)0);
+        if (len < 0) len = CrosshairLen;
+        return Encoding.UTF8.GetString(buf, 0, len);
+    }
+
+    public uint GetScoreboardFlair(int slot) =>
+        Valid(slot) ? _view!.ReadUInt32(OffScoreboardFlair + slot * 4) : 0U;
 
     public int[] GetManagedSlots()
     {

@@ -29,6 +29,7 @@ public sealed partial class BotIdentityImplPlugin
     {
         ScheduleTeammateColorReconcile();
         NotifyPopulationPlayerSpawn(@event);
+        StartFastApplyWindow();
         return HookResult.Continue;
     }
 
@@ -36,6 +37,7 @@ public sealed partial class BotIdentityImplPlugin
     {
         ScheduleTeammateColorReconcile();
         NotifyPopulationRoundStart();
+        StartFastApplyWindow();
         return HookResult.Continue;
     }
 

@@ -10,7 +10,7 @@ namespace BotIdentityImpl;
 public sealed partial class BotIdentityImplPlugin : BasePlugin
 {
     public override string ModuleName => "BotIdentityImpl";
-    public override string ModuleVersion => "0.2.4";
+    public override string ModuleVersion => "0.2.5";
     public override string ModuleAuthor => "CS2-Bot-Identity";
     public override string ModuleDescription =>
         "Reads bot identity metadata from the BotIdentity native plugin via shared memory.";
@@ -60,8 +60,13 @@ public sealed partial class BotIdentityImplPlugin : BasePlugin
         RegisterEventHandler<EventPlayerTeam>(OnPlayerTeam);
         RegisterEventHandler<EventPlayerSpawn>(OnPlayerSpawn);
         RegisterEventHandler<EventRoundStart>(OnRoundStart);
+        RegisterEventHandler<EventPlayerConnectFull>(OnPresentationConnectFull);
+        RegisterEventHandler<EventPlayerDeath>(OnPresentationPlayerDeath);
         RegisterListener<Listeners.OnClientDisconnect>(OnClientDisconnect);
         RegisterListener<Listeners.OnMapStart>(OnMapStartClearPopulationQueue);
+        RegisterListener<Listeners.OnMapStart>(OnPresentationMapStart);
+        RegisterListener<Listeners.OnMapEnd>(OnPresentationMapEnd);
+        StartPresentation();
     }
 
     public override void OnAllPluginsLoaded(bool hotReload)
@@ -89,7 +94,10 @@ public sealed partial class BotIdentityImplPlugin : BasePlugin
         IsBotPatch.Client = null;
         KillColorDelayTimers();
         ClearPopulationQueue();
+        StopPresentation();
         RemoveListener<Listeners.OnMapStart>(OnMapStartClearPopulationQueue);
+        RemoveListener<Listeners.OnMapStart>(OnPresentationMapStart);
+        RemoveListener<Listeners.OnMapEnd>(OnPresentationMapEnd);
         _api = null;
         _apiImpl = null;
         _client.Dispose();
