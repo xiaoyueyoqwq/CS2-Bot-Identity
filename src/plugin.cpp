@@ -3,6 +3,7 @@
 // so CounterStrikeSharp C# plugins can apply Schema-based changes.
 
 #include "plugin.h"
+#include "ban_sweep_guard.h"
 #include "bot_info.h"
 #include "controller_reap.h"
 #include "entity_access.h"
@@ -911,6 +912,7 @@ bool BotIdentityPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     META_CONPRINTF("[BotIdentity] ChangeTeam=%s index=%d\n",
                    botid::ChangeTeamVtableIndex() >= 0 ? "ok" : "fail",
                    botid::ChangeTeamVtableIndex());
+    botid::InstallBanSweepGuard();
 
     std::string baseDir = ismm->GetBaseDir();
 
@@ -990,6 +992,7 @@ bool BotIdentityPlugin::Unload(char* error, size_t maxlen) {
     g_hkConCmdPre.reset();
     g_hkConCmdPost.reset();
 
+    botid::UninstallBanSweepGuard();
     botid::ShutdownSharedMemory();
     ConVar_Unregister();
     META_CONPRINTF("[BotIdentity] unloaded\n");

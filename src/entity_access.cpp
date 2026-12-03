@@ -336,6 +336,22 @@ int CollectLibServerCallback(dl_phdr_info* info, size_t, void* data) {
     }
     return 0;
 }
+
+struct CollectNamedCtx {
+    const char* baseName = nullptr;
+    ServerModule result;
+};
+
+int CollectNamedCallback(dl_phdr_info* info, size_t, void* data) {
+    auto* ctx = static_cast<CollectNamedCtx*>(data);
+    if (!info || !info->dlpi_name || !ctx->baseName) return 0;
+    const char* slash = std::strrchr(info->dlpi_name, '/');
+    const char* base = slash ? slash + 1 : info->dlpi_name;
+    if (std::strcmp(base, ctx->baseName) != 0) return 0;
+    ctx->result.path = info->dlpi_name;
+    AppendExecutableSegments(info, ctx->result.segments);
+    return ctx->result.segments.empty() ? 0 : 1;
+}
 #endif
 
 void* FindPattern(const std::vector<ModuleSegment>& segments,
@@ -449,6 +465,24 @@ bool CallControllerChangeTeam(void* controller, int team) {
     if (!fn) return false;
     fn(controller, team);
     return true;
+}
+
+void* FindPatternInModule(const char* moduleBaseName, const char* sigString) {
+#if defined(_WIN32)
+    (void)moduleBaseName;
+    (void)sigString;
+    return nullptr;
+#else
+    if (!moduleBaseName || !sigString) return nullptr;
+    std::vector<uint8_t> bytes;
+    std::vector<bool> wild;
+    if (!ParseSigString(sigString, bytes, wild)) return nullptr;
+    CollectNamedCtx ctx;
+    ctx.baseName = moduleBaseName;
+    dl_iterate_phdr(CollectNamedCallback, &ctx);
+    if (ctx.result.segments.empty()) return nullptr;
+    return FindPattern(ctx.result.segments, bytes, wild);
+#endif
 }
 
 }  // namespace botid

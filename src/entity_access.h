@@ -47,6 +47,12 @@ void* GetGameResourceServicePtr();
 // Safe pointer read (returns false on null)
 bool SafeReadPtr(const void* address, void** output);
 
+// Scan one module's executable segments for a hex signature
+// (space-separated bytes, '?' wildcard). Matches on the module's base
+// file name (e.g. "libengine2.so"). First hit or nullptr; always
+// nullptr on Windows.
+void* FindPatternInModule(const char* moduleBaseName, const char* sigString);
+
 // Resolve UTIL_Remove from gamedata. Prefer the module that hosts
 // serverInterface (IServerGameClients); Metamod also ships libserver.so.
 void ResolveUtilRemove(void* serverInterface = nullptr);
