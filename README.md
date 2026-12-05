@@ -152,12 +152,12 @@ a code-point boundary and logged.
   "features": {
     "enableFakePing": true,
     "fakePingMin": 20,
-    "fakePingMax": 90,
+    "fakePingMax": 60,
     "enableScoreboardFlair": true,
     "scoreboardFlairProbability": 0.3,
     "enableCrosshair": true,
     "defaultScoreboardFlair": 0,
-    "pingJitterPercent": 30,
+    "pingJitterPercent": 15,
     "voteTransactionHoldFrames": 3
   },
   "mapBlacklist": ["3171695956", "cabin"]
@@ -168,12 +168,12 @@ a code-point boundary and logged.
 |---|---|---|---|
 | `enableFakePing` | bool | true | Master switch for ping overrides |
 | `fakePingMin` | int | 20 | Low end of the random sample range |
-| `fakePingMax` | int | 90 | High end of the random sample range |
+| `fakePingMax` | int | 60 | High end of the random sample range |
 | `enableScoreboardFlair` | bool | true | Master switch for scoreboard flair |
 | `scoreboardFlairProbability` | double | 0.3 | Per-bot roll for flair assignment (0.0–1.0) |
 | `enableCrosshair` | bool | true | Master switch for crosshair codes |
 | `defaultScoreboardFlair` | uint32 | 0 | Fallback flair when the per-bot value is unset |
-| `pingJitterPercent` | int | 30 | ±N% per-bot ping jitter applied every ~30s |
+| `pingJitterPercent` | int | 15 | ±N% per-bot ping jitter applied every ~30s |
 | `voteTransactionHoldFrames` | int | 3 | GameFrame ticks to keep native bot markers after `callvote` / kick returns (clamped 1–32) |
 | `mapBlacklist` | string[] | `[]` | Top-level (not inside `features`). See [Map blacklist](#map-blacklist) |
 

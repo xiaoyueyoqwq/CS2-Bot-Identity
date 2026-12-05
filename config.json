@@ -2,12 +2,12 @@
   "features": {
     "enableFakePing": true,
     "fakePingMin": 20,
-    "fakePingMax": 90,
+    "fakePingMax": 60,
     "enableScoreboardFlair": true,
     "scoreboardFlairProbability": 0.3,
     "enableCrosshair": true,
     "defaultScoreboardFlair": 0,
-    "pingJitterPercent": 30,
+    "pingJitterPercent": 15,
     "voteTransactionHoldFrames": 3
   },
   "mapBlacklist": ["3171695956", "cabin"]

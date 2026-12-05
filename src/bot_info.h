@@ -38,14 +38,14 @@ void ApplyDisguise(int slot, BotIdentity* identity);
 struct PluginFeatures {
     bool enableFakePing = true;
     int fakePingMin = 20;
-    int fakePingMax = 90;
+    int fakePingMax = 60;
 
     bool enableScoreboardFlair = true;
     double scoreboardFlairProbability = 0.3;
     uint32_t defaultScoreboardFlair = 0;  // 0 = use per-bot value if set
 
     bool enableCrosshair = true;
-    int pingJitterPercent = 30;  // ±N% per bot per 30s tick
+    int pingJitterPercent = 15;  // ±N% per bot per 30s tick
 
     bool resetShmOnStart = true;  // unlink shm on plugin load
 
